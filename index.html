@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Semáforo de Predios</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h2>Semáforo Indicador de Predios</h2>
+
+<form id="formPredio">
+
+  <label>Delegación:</label>
+  <select id="delegacion" required>
+    <option value="">Seleccione</option>
+    <option>1</option>
+    <option>2</option>
+    <option>3</option>
+    <option>4</option>
+    <option>5</option>
+    <option>6</option>
+    <option>7</option>
+    <option>8</option>
+    <option>9</option>
+  </select>
+
+  <label>Nucleo agrario :</label>
+  <input type="text" id="NucleoA" required>
+  <label>Nombre del predio:</label>
+  <input type="text" id="predio" required>
+
+  <label>Nombre del técnico:</label>
+  <input type="text" id="tecnico" required>
+
+
+*Coloca el cursor sobre el símbolo ℹ️ para leer los valores de cada apartado
+
+
+  <label>Seguridad:
+  <span class="info-icon" title="Evalúa condiciones de seguridad en el predio donde 1: zona 
+  con antecedentes de violencia, robo o extorsión; 2: incidentes aislados 
+  y 3: zona segura sin conflictos ">ℹ️</span>
+</label>
+<select id="seguridad" onchange="mostrarIndicacionSeguridad()">
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+  </select>
+<div id="indicacion-seguridad" class="indicacion"></div>
+
+<label>Caminos:
+  <span class="info-icon" title="Menciona las complicaciones de Acceso
+  al  terreno: 1:Acceso solo a píe con brechas en mal estado; 2: caminos de terraceria transitables 
+  con complicaciones; 3: Caminos accesibles ">ℹ️</span> 
+</label>
+<select id="caminos" onchange="mostrarIndicacionCaminos()">
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+  </select>
+<div id="indicacion-caminos" class="indicacion"></div>
+
+<label>Nucleo agrario:
+  <span class="info-icon" title="Menciona la situación actual del nucleo agrario o particular: 
+  1: Presenta conflictos, litigio o los representantes tienen nula cooperación; 2:Poca organización 
+  o tienden a tener retrasos en los trabajos; 3:Buena oraganización, buenos antecedentes con otros programas">ℹ️</span> 
+</label>
+<select id="nucleo" onchange="mostrarIndicacionNucleoAgrario()">
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+  </select>
+<div id="indicacion-NucleoAgrario" class="indicacion"></div>
+
+  <label>Condiciones del predio:
+  <span class="info-icon" title="Menciona el estado actual del predio propuesto: 
+  1: El terreno es muy accidentado, con peñas, demasiada pendiente, por lo que no es posible
+  realizar los trabajos de restauración; 2: Terreno apto para reforestar más no para restaurar;
+  3:Condiciones optimas para restaurar">ℹ️</span> 
+</label>
+<select id="condicion" onchange="mostrarIndicacionCondicionesDelPredio()">
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+  </select>
+<div id="CondicionesPredio" class="indicacion"></div>
+
+*Para obtener las coordenadas, selecciona el punto en el mapa
+  <label>Coordenadas X:</label>
+  <textarea id="coordX"required></textarea>
+ <label>Coordenadas Y:</label>
+  <textarea id="coordY"required></textarea>
+
+  <label>Observaciones:</label>
+  <textarea id="obs"></textarea>
+
+  <input type="hidden" id="lat">
+  <input type="hidden" id="lng">
+
+<input type="hidden" id="utm_este">
+<input type="hidden" id="utm_norte">
+
+  <button type="submit">Guardar predio</button>
+
+</form>
+
+<div id="resultado"></div>
+
+<div id="map" style="height: 400px;"></div>
+
+<button onclick="exportarCSV()">Exportar CSV</button>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>
